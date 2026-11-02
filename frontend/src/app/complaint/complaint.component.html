@@ -7,9 +7,11 @@
   <mat-card appearance="outlined" class="mat-elevation-z6">
     <h1 class="mat-headline-medium">{{ "NAV_COMPLAIN" | translate }}</h1>
 
-    <p class="confirmation" role="status" [hidden]="!(confirmation() && isPristine())">
-      {{ confirmation() }}
-    </p>
+    <div role="status">
+      @if (confirmation() && isPristine()) {
+        <p class="confirmation">{{ confirmation() }}</p>
+      }
+    </div>
 
     @if (fileUploadError()?.name === "mimeType") {
       <p class="error fileUploadError" role="alert">
@@ -45,18 +47,15 @@
           matAutosizeMinRows="4"
           matAutosizeMaxRows="4"
           matTextareaAutosize
-          cols="50"
           matInput
           [placeholder]="'WRITE_MESSAGE_PLACEHOLDER' | translate"
           aria-label="Field for entering the complaint"
-          aria-required="true"
-          aria-describedby="messageCounter"
         ></textarea>
         @if (complaintForm.message().getError('required')) {
           <mat-error role="alert">{{ "MANDATORY_MESSAGE" | translate }}</mat-error>
         }
         <mat-hint align="end" id="messageCounter">
-          <output for="complaintMessage">{{ complaintModel().message.length }}</output
+          <output for="complaintMessage" aria-live="off">{{ complaintModel().message.length }}</output
           >/{{ maxMessageLength }}
         </mat-hint>
       </mat-form-field>
@@ -77,7 +76,7 @@
       <button
         type="submit"
         id="submitButton"
-        [disabled]="complaintForm.message().invalid() || !!fileUploadError()"
+        [disabled]="complaintForm.message().invalid() || !!fileUploadError() || complaintForm().submitting()"
         mat-raised-button
         color="primary"
         aria-label="Button to send the complaint"

@@ -13,8 +13,9 @@ import { MatInputModule } from '@angular/material/input'
 import { MatButtonModule } from '@angular/material/button'
 
 import { type ComponentFixture, TestBed } from '@angular/core/testing'
+import { submit } from '@angular/forms/signals'
 import { ComplaintComponent } from './complaint.component'
-import { of, throwError } from 'rxjs'
+import { of, Subject, throwError } from 'rxjs'
 
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { EventEmitter } from '@angular/core'
@@ -127,7 +128,6 @@ describe('ComplaintComponent', () => {
         component.uploader.queue[0] = null as unknown as FileItem
 
         await component.save()
-        await new Promise((resolve) => setTimeout(resolve, 0))
 
         expect(translateService.get).toHaveBeenCalledWith('CUSTOMER_SUPPORT_COMPLAINT_REPLY', { ref: 42 })
         expect(component.confirmation()).toBe('CUSTOMER_SUPPORT_COMPLAINT_REPLY')
@@ -139,6 +139,33 @@ describe('ComplaintComponent', () => {
         vi.spyOn(component.uploader.queue[0], 'upload')
         component.save()
         expect(component.uploader.queue[0].upload).toHaveBeenCalled()
+    })
+
+    it('should keep the submission pending until the complaint has been saved', async () => {
+        const saveResult = new Subject<any>()
+        complaintService.save.mockReturnValue(saveResult)
+        component.uploader.queue.length = 0
+        component.complaintForm.message().value.set('a complaint')
+
+        let settled = false
+        const submission = component.save().then(() => { settled = true })
+        await Promise.resolve()
+        expect(settled).toBe(false)
+
+        saveResult.next({ id: 1 })
+        saveResult.complete()
+        await submission
+        expect(settled).toBe(true)
+    })
+
+    it('should not save a complaint when no user has been loaded', async () => {
+        userService.whoAmI.mockReturnValue(throwError('Error'))
+        vi.spyOn(console, 'log').mockImplementation(() => { })
+        component.ngOnInit()
+
+        await component.saveComplaint()
+
+        expect(complaintService.save).not.toHaveBeenCalled()
     })
 
     describe('file uploader callbacks', () => {
@@ -155,7 +182,7 @@ describe('ComplaintComponent', () => {
         })
 
         it('should save the complaint and clear the upload queue once a file upload succeeds', () => {
-            const saveSpy = vi.spyOn(component, 'saveComplaint').mockImplementation(() => { })
+            const saveSpy = vi.spyOn(component, 'saveComplaint').mockResolvedValue(undefined)
             const clearSpy = vi.spyOn(component.uploader, 'clearQueue')
             component.uploader.onSuccessItem({} as any, '', 200, {} as any)
             expect(saveSpy).toHaveBeenCalled()
@@ -169,8 +196,7 @@ describe('ComplaintComponent', () => {
             translateService.get.mockReturnValue(throwError(() => 'CUSTOMER_SUPPORT_COMPLAINT_REPLY'))
             component.complaint.set({})
             component.complaintForm.message().value.set('a complaint message')
-            component.saveComplaint()
-            await new Promise((resolve) => setTimeout(resolve, 0))
+            await component.saveComplaint()
             expect(component.confirmation()).toBe('CUSTOMER_SUPPORT_COMPLAINT_REPLY')
         })
     })
@@ -250,10 +276,10 @@ describe('ComplaintComponent', () => {
             textarea.dispatchEvent(new Event('input'))
             fixture.detectChanges()
 
-            const confirmation = (fixture.nativeElement as HTMLElement).querySelector('p.confirmation') as HTMLElement
+            const confirmation = (fixture.nativeElement as HTMLElement).querySelector('p.confirmation')
             expect(component.complaintModel().message).toBe('another complaint')
             expect(component.isPristine()).toBe(false)
-            expect(confirmation.hidden).toBe(true)
+            expect(confirmation).toBeNull()
         })
 
         it('should submit the complaint when the form is submitted through the form root', async () => {
@@ -263,16 +289,14 @@ describe('ComplaintComponent', () => {
 
             const form = (fixture.nativeElement as HTMLElement).querySelector('form#complaint-form') as HTMLFormElement
             form.dispatchEvent(new Event('submit'))
-            await new Promise((resolve) => setTimeout(resolve, 0))
 
-            expect(complaintService.save).toHaveBeenCalledWith(expect.objectContaining({ message: 'a complaint' }))
+            await vi.waitFor(() => expect(complaintService.save).toHaveBeenCalledWith(expect.objectContaining({ message: 'a complaint' })))
         })
 
         it('should not submit an empty complaint through the form root', async () => {
-            const form = (fixture.nativeElement as HTMLElement).querySelector('form#complaint-form') as HTMLFormElement
-            form.dispatchEvent(new Event('submit'))
-            await new Promise((resolve) => setTimeout(resolve, 0))
+            const submitted = await submit(component.complaintForm)
 
+            expect(submitted).toBe(false)
             expect(complaintService.save).not.toHaveBeenCalled()
         })
 
@@ -281,7 +305,6 @@ describe('ComplaintComponent', () => {
             fixture.detectChanges()
             const confirmation = (fixture.nativeElement as HTMLElement).querySelector('p.confirmation') as HTMLElement
             expect(confirmation).toBeTruthy()
-            expect(confirmation.hidden).toBe(false)
             expect(confirmation.textContent).toContain('Complaint received')
         })
 

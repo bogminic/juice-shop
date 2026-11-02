@@ -108,27 +108,29 @@ export class ComplaintComponent implements OnInit {
     })
   }
 
-  save (): Promise<void> {
+  async save (): Promise<void> {
     if (this.uploader.queue[0]) {
       this.uploader.queue[0].upload()
       this.fileControl.nativeElement.value = null
-    } else {
-      this.saveComplaint()
+      return
     }
-    return Promise.resolve()
+    await this.saveComplaint()
   }
 
-  saveComplaint () {
-    const complaint = { ...this.complaint(), message: this.complaintModel().message }
-    this.complaintService.save(complaint).subscribe({
-      next: (savedComplaint: any) => {
-        this.initComplaint()
-        this.resetForm()
-        this.fileUploadError.set(undefined)
-        void this.loadConfirmation(savedComplaint.id)
-      },
-      error: (error) => error
-    })
+  async saveComplaint (): Promise<void> {
+    const complaint = this.complaint()
+    if (!complaint) {
+      return
+    }
+    try {
+      const savedComplaint: any = await firstValueFrom(this.complaintService.save({ ...complaint, message: this.complaintModel().message }))
+      this.initComplaint()
+      this.resetForm()
+      this.fileUploadError.set(undefined)
+      await this.loadConfirmation(savedComplaint.id)
+    } catch (error) {
+      console.error(error)
+    }
   }
 
   resetForm () {
