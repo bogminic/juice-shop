@@ -8,27 +8,27 @@
     <h1>{{ "NAV_COMPLAIN" | translate }}</h1>
 
     <section aria-live="polite">
-      <p class="confirmation" [hidden]="!(confirmation && !messageControl.dirty)">
-        {{ confirmation }}
+      <p class="confirmation" [hidden]="!(confirmation() && isPristine())">
+        {{ confirmation() }}
       </p>
 
-      @if (fileUploadError && fileUploadError.name === "mimeType") {
+      @if (fileUploadError()?.name === "mimeType") {
         <p class="error fileUploadError" role="alert">
           {{ "INVALID_FILE_TYPE" | translate: { type: "PDF, ZIP" } }}
         </p>
       }
-      @if (fileUploadError && fileUploadError.name === "fileSize") {
+      @if (fileUploadError()?.name === "fileSize") {
         <p class="error fileUploadError" role="alert">
           {{ "INVALID_FILE_SIZE" | translate: { size: "100 KB" } }}
         </p>
       }
     </section>
 
-    <form class="form-container" id="complaint-form" (ngSubmit)="save()">
+    <form class="form-container" id="complaint-form" [formRoot]="complaintForm">
       <mat-form-field appearance="outline" color="tertiary">
         <mat-label>{{ "LABEL_CUSTOMER" | translate }}</mat-label>
         <input
-          [formControl]="customerControl"
+          [formField]="complaintForm.customer"
           type="text"
           matInput
           aria-label="Text field for the mail address of the user"
@@ -42,25 +42,23 @@
           <em>{{ "MAX_TEXTAREA_LENGTH" | translate: { length: maxMessageLength } }}</em>
         </mat-hint>
         <textarea
-          #complaintMessage
           id="complaintMessage"
-          [formControl]="messageControl"
+          [formField]="complaintForm.message"
           matAutosizeMinRows="4"
           matAutosizeMaxRows="4"
           matTextareaAutosize
           cols="50"
-          [maxlength]="maxMessageLength"
           matInput
           placeholder="{{ 'WRITE_MESSAGE_PLACEHOLDER' | translate }}"
           aria-label="Field for entering the complaint"
           aria-required="true"
           aria-describedby="messageCounter"
         ></textarea>
-        @if (messageControl.invalid && messageControl?.errors.required) {
+        @if (complaintForm.message().getError('required')) {
           <mat-error role="alert">{{ "MANDATORY_MESSAGE" | translate }} </mat-error>
         }
         <mat-hint align="end" id="messageCounter">
-          <output>{{ complaintMessage.value?.length || 0 }}</output
+          <output>{{ complaintModel().message.length }}</output
           >/{{ maxMessageLength }}
         </mat-hint>
       </mat-form-field>
@@ -81,7 +79,7 @@
       <button
         type="submit"
         id="submitButton"
-        [disabled]="messageControl.invalid || fileUploadError"
+        [disabled]="complaintForm.message().invalid() || !!fileUploadError()"
         mat-raised-button
         color="primary"
         aria-label="Button to send the complaint"
