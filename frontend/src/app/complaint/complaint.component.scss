@@ -7,13 +7,29 @@
 
 mat-card {
   height: auto;
-  min-width: 320px;
-  padding: $space-m;
+  min-width: 410px;
+  padding: $space-l $space-xl;
   width: 30%;
 }
 
+@media (max-width: 599.98px) {
+  mat-card {
+    margin-bottom: $space-l;
+    margin-left: $space-m;
+    margin-right: $space-m;
+    min-width: auto;
+    width: 100%;
+  }
+}
+
 mat-form-field {
-  padding-top: $space-s;
+  margin-bottom: $space-m;
+}
+
+.confirmation,
+.error {
+  margin-bottom: $space-m;
+  margin-top: 0;
 }
 
 .form-container {
@@ -28,18 +44,16 @@ mat-form-field {
   width: 60%;
 }
 
-#file {
-  margin-left: $space-s;
-}
-
-.mdc-card {
-  border: 0;
-}
-
 .invoice {
-  display: flex;
-  margin-left: $space-3xs;
-  margin-top: $space-m;
+  align-items: center;
+  display: grid;
+  gap: $space-s;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+#file {
+  min-width: 0;
+  width: 100%;
 }
 
 em {
@@ -63,8 +77,4 @@ em {
   align-items: stretch;
   display: flex;
   justify-content: center;
-}
-
-p {
-  margin: 0;
 }

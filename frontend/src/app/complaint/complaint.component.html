@@ -5,24 +5,22 @@
 
 <main class="center-container">
   <mat-card appearance="outlined" class="mat-elevation-z6">
-    <h1>{{ "NAV_COMPLAIN" | translate }}</h1>
+    <h1 class="mat-headline-medium">{{ "NAV_COMPLAIN" | translate }}</h1>
 
-    <section aria-live="polite">
-      <p class="confirmation" [hidden]="!(confirmation() && isPristine())">
-        {{ confirmation() }}
+    <p class="confirmation" role="status" [hidden]="!(confirmation() && isPristine())">
+      {{ confirmation() }}
+    </p>
+
+    @if (fileUploadError()?.name === "mimeType") {
+      <p class="error fileUploadError" role="alert">
+        {{ "INVALID_FILE_TYPE" | translate: { type: "PDF, ZIP" } }}
       </p>
-
-      @if (fileUploadError()?.name === "mimeType") {
-        <p class="error fileUploadError" role="alert">
-          {{ "INVALID_FILE_TYPE" | translate: { type: "PDF, ZIP" } }}
-        </p>
-      }
-      @if (fileUploadError()?.name === "fileSize") {
-        <p class="error fileUploadError" role="alert">
-          {{ "INVALID_FILE_SIZE" | translate: { size: "100 KB" } }}
-        </p>
-      }
-    </section>
+    }
+    @if (fileUploadError()?.name === "fileSize") {
+      <p class="error fileUploadError" role="alert">
+        {{ "INVALID_FILE_SIZE" | translate: { size: "100 KB" } }}
+      </p>
+    }
 
     <form class="form-container" id="complaint-form" [formRoot]="complaintForm">
       <mat-form-field appearance="outline" color="tertiary">
@@ -38,7 +36,7 @@
       <mat-form-field appearance="outline" color="tertiary">
         <mat-label>{{ "LABEL_MESSAGE" | translate }}</mat-label>
         <mat-hint>
-          <i class="fas fa-exclamation-circle"></i>
+          <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
           <em>{{ "MAX_TEXTAREA_LENGTH" | translate: { length: maxMessageLength } }}</em>
         </mat-hint>
         <textarea
@@ -49,22 +47,22 @@
           matTextareaAutosize
           cols="50"
           matInput
-          placeholder="{{ 'WRITE_MESSAGE_PLACEHOLDER' | translate }}"
+          [placeholder]="'WRITE_MESSAGE_PLACEHOLDER' | translate"
           aria-label="Field for entering the complaint"
           aria-required="true"
           aria-describedby="messageCounter"
         ></textarea>
         @if (complaintForm.message().getError('required')) {
-          <mat-error role="alert">{{ "MANDATORY_MESSAGE" | translate }} </mat-error>
+          <mat-error role="alert">{{ "MANDATORY_MESSAGE" | translate }}</mat-error>
         }
         <mat-hint align="end" id="messageCounter">
-          <output>{{ complaintModel().message.length }}</output
+          <output for="complaintMessage">{{ complaintModel().message.length }}</output
           >/{{ maxMessageLength }}
         </mat-hint>
       </mat-form-field>
 
-      <p class="invoice">
-        <label for="file">{{ "LABEL_INVOICE" | translate }}<span>:</span></label>
+      <div class="invoice">
+        <label for="file">{{ "LABEL_INVOICE" | translate }}:</label>
         <input
           #fileControl
           ng2FileSelect
@@ -72,9 +70,9 @@
           id="file"
           type="file"
           accept=".pdf,.zip"
-          aria-label="Input area for uploading a single invoice PDF or XML B2B order file or a ZIP archive containing multiple invoices or orders<!---->"
+          aria-label="Input area for uploading a single invoice PDF or XML B2B order file or a ZIP archive containing multiple invoices or orders"
         />
-      </p>
+      </div>
 
       <button
         type="submit"
@@ -84,7 +82,7 @@
         color="primary"
         aria-label="Button to send the complaint"
       >
-        <mat-icon> send </mat-icon>
+        <mat-icon aria-hidden="true">send</mat-icon>
         {{ "BTN_SUBMIT" | translate }}
       </button>
     </form>
