@@ -1,7 +1,7 @@
 {
     matcher: oauthMatcher,
     data: { params: (window.location.href).substr(window.location.href.indexOf('#')) },
-    component: OAuthComponent
+    component: OAuthPage
   },
   {
     path: 'coding-challenge/:challengeKey',
@@ -9,11 +9,11 @@
   },
   {
     path: '403',
-    component: ErrorPageComponent
+    component: ErrorPage
   },
   {
     path: '**',
-    component: SearchResultComponent
+    component: SearchResultPage
   }
 ]
 

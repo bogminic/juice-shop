@@ -9,13 +9,13 @@ import { MatInputModule } from '@angular/material/input'
 import { MatButtonModule } from '@angular/material/button'
 import { MatSnackBarModule } from '@angular/material/snack-bar'
 
-import { FaucetComponent } from './faucet.component'
+import { FaucetPage } from './faucet.page'
 import { TranslateModule } from '@ngx-translate/core'
 
 const routes: Routes = [
   {
     path: '',
-    component: FaucetComponent
+    component: FaucetPage
   }
 ]
 
@@ -30,7 +30,7 @@ const routes: Routes = [
     MatCardModule,
     MatInputModule,
     MatSnackBarModule,
-    FaucetComponent
+    FaucetPage
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

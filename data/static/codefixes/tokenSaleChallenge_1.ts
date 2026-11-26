@@ -1,11 +1,11 @@
 {
     matcher: oauthMatcher,
     data: { params: (window.location.href).substr(window.location.href.indexOf('#')) },
-    component: OAuthComponent
+    component: OAuthPage
   },
   {
     path: atob('dG9rZW5zYWxlLWljby1lYQ=='),
-    component: TokenSaleComponent
+    component: TokenSalePage
   },
   {
     path: 'coding-challenge/:challengeKey',
@@ -13,11 +13,11 @@
   },
   {
     path: '403',
-    component: ErrorPageComponent
+    component: ErrorPage
   },
   {
     path: '**',
-    component: SearchResultComponent
+    component: SearchResultPage
   }
 ]
 

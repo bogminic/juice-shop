@@ -9,13 +9,13 @@ import { MatInputModule } from '@angular/material/input'
 import { MatButtonModule } from '@angular/material/button'
 import { MatSnackBarModule } from '@angular/material/snack-bar'
 
-import { WalletWeb3Component } from './wallet-web3.component'
+import { WalletWeb3Page } from './wallet-web3.page'
 import { TranslateModule } from '@ngx-translate/core'
 
 const routes: Routes = [
   {
     path: '',
-    component: WalletWeb3Component
+    component: WalletWeb3Page
   }
 ]
 
@@ -30,7 +30,7 @@ const routes: Routes = [
     MatCardModule,
     MatInputModule,
     MatSnackBarModule,
-    WalletWeb3Component
+    WalletWeb3Page
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

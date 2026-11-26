@@ -7,14 +7,14 @@ import { TestBed } from '@angular/core/testing'
 import { AccountingGuard, AdminGuard, DeluxeGuard, LoginGuard } from './app.guard'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { RouterTestingModule } from '@angular/router/testing'
-import { ErrorPageComponent } from './error-page/error-page.component'
+import { ErrorPage } from './error-page/error-page.page'
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 
 describe('LoginGuard', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [RouterTestingModule.withRoutes([
-                    { path: '403', component: ErrorPageComponent }
+                    { path: '403', component: ErrorPage }
                 ])],
             providers: [LoginGuard, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
         })
@@ -77,7 +77,7 @@ describe('AdminGuard', () => {
 
         TestBed.configureTestingModule({
             imports: [RouterTestingModule.withRoutes([
-                    { path: '403', component: ErrorPageComponent }
+                    { path: '403', component: ErrorPage }
                 ])],
             providers: [
                 AdminGuard,
@@ -137,7 +137,7 @@ describe('AccountingGuard', () => {
 
         TestBed.configureTestingModule({
             imports: [RouterTestingModule.withRoutes([
-                    { path: '403', component: ErrorPageComponent }
+                    { path: '403', component: ErrorPage }
                 ])],
             providers: [
                 AccountingGuard,
@@ -196,7 +196,7 @@ describe('DeluxeGuard', () => {
 
         TestBed.configureTestingModule({
             imports: [RouterTestingModule.withRoutes([
-                    { path: '403', component: ErrorPageComponent }
+                    { path: '403', component: ErrorPage }
                 ])],
             providers: [
                 DeluxeGuard,

@@ -4,46 +4,46 @@
  */
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { TokenSaleComponent } from './token-sale/token-sale.component'
-import { OAuthComponent } from './oauth/oauth.component'
-import { BasketComponent } from './basket/basket.component'
-import { TrackResultComponent } from './track-result/track-result.component'
-import { ContactComponent } from './contact/contact.component'
-import { RegisterComponent } from './register/register.component'
-import { ForgotPasswordComponent } from './forgot-password/forgot-password.component'
-import { SearchResultComponent } from './search-result/search-result.component'
-import { LoginComponent } from './login/login.component'
-import { AdministrationComponent } from './administration/administration.component'
-import { ChangePasswordComponent } from './change-password/change-password.component'
-import { ComplaintComponent } from './complaint/complaint.component'
+import { TokenSalePage } from './token-sale/token-sale.page'
+import { OAuthPage } from './oauth/oauth.page'
+import { BasketPage } from './basket/basket.page'
+import { TrackResultPage } from './track-result/track-result.page'
+import { ContactPage } from './contact/contact.page'
+import { RegisterPage } from './register/register.page'
+import { ForgotPasswordPage } from './forgot-password/forgot-password.page'
+import { SearchResultPage } from './search-result/search-result.page'
+import { LoginPage } from './login/login.page'
+import { AdministrationPage } from './administration/administration.page'
+import { ChangePassword } from './change-password/change-password'
+import { ComplaintPage } from './complaint/complaint.page'
 import { RouterModule, type Routes, type UrlMatchResult, type UrlSegment } from '@angular/router'
-import { TwoFactorAuthEnterComponent } from './two-factor-auth-enter/two-factor-auth-enter.component'
-import { ErrorPageComponent } from './error-page/error-page.component'
-import { PrivacySecurityComponent } from './privacy-security/privacy-security.component'
-import { TwoFactorAuthComponent } from './two-factor-auth/two-factor-auth.component'
-import { ManagePasskeysComponent } from './manage-passkeys/manage-passkeys.component'
-import { DataExportComponent } from './data-export/data-export.component'
-import { LastLoginIpComponent } from './last-login-ip/last-login-ip.component'
-import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component'
-import { AddressCreateComponent } from './address-create/address-create.component'
-import { AddressSelectComponent } from './address-select/address-select.component'
-import { SavedAddressComponent } from './saved-address/saved-address.component'
-import { PaymentComponent } from './payment/payment.component'
-import { SavedPaymentMethodsComponent } from './saved-payment-methods/saved-payment-methods.component'
-import { AccountingComponent } from './accounting/accounting.component'
-import { OrderCompletionComponent } from './order-completion/order-completion.component'
-import { OrderSummaryComponent } from './order-summary/order-summary.component'
-import { WalletComponent } from './wallet/wallet.component'
-import { OrderHistoryComponent } from './order-history/order-history.component'
-import { DeliveryMethodComponent } from './delivery-method/delivery-method.component'
-import { PhotoWallComponent } from './photo-wall/photo-wall.component'
-import { DeluxeUserComponent } from './deluxe-user/deluxe-user.component'
+import { TwoFactorAuthEnterPage } from './two-factor-auth-enter/two-factor-auth-enter.page'
+import { ErrorPage } from './error-page/error-page.page'
+import { PrivacySecurityPage } from './privacy-security/privacy-security.page'
+import { TwoFactorAuth } from './two-factor-auth/two-factor-auth'
+import { ManagePasskeys } from './manage-passkeys/manage-passkeys'
+import { DataExport } from './data-export/data-export'
+import { LastLoginIp } from './last-login-ip/last-login-ip'
+import { PrivacyPolicy } from './privacy-policy/privacy-policy'
+import { AddressCreatePage } from './address-create/address-create.page'
+import { AddressSelectPage } from './address-select/address-select.page'
+import { SavedAddressPage } from './saved-address/saved-address.page'
+import { PaymentPage } from './payment/payment.page'
+import { SavedPaymentMethodsPage } from './saved-payment-methods/saved-payment-methods.page'
+import { AccountingPage } from './accounting/accounting.page'
+import { OrderCompletionPage } from './order-completion/order-completion.page'
+import { OrderSummaryPage } from './order-summary/order-summary.page'
+import { WalletPage } from './wallet/wallet.page'
+import { OrderHistoryPage } from './order-history/order-history.page'
+import { DeliveryMethodPage } from './delivery-method/delivery-method.page'
+import { PhotoWallPage } from './photo-wall/photo-wall.page'
+import { DeluxeUserPage } from './deluxe-user/deluxe-user.page'
 import { AccountingGuard, AdminGuard, LoginGuard } from './app.guard'
-import { NFTUnlockComponent } from './nft-unlock/nft-unlock.component'
-import { ScoreBoardComponent } from './score-board/score-board.component'
-import { ChatbotComponent } from './chatbot/chatbot.component'
-import { ChatWelcomePageComponent } from './chatbot/chat-welcome-page/chat-welcome-page.component'
-import { ChatConversationComponent } from './chatbot/chat-conversation/chat-conversation.component'
+import { NFTUnlockPage } from './nft-unlock/nft-unlock.page'
+import { ScoreBoardPage } from './score-board/score-board.page'
+import { ChatbotPage } from './chatbot/chatbot.page'
+import { ChatWelcomePage } from './chatbot/chat-welcome-page/chat-welcome-page'
+import { ChatConversation } from './chatbot/chat-conversation/chat-conversation'
 
 const loadFaucetModule = async () => {
   const module = await import('./faucet/faucet.module')
@@ -60,30 +60,30 @@ const loadWeb3SandboxModule = async () => {
 }
 
 const loadCodingChallenge = async () => {
-  const module = await import('./coding-challenge-page/coding-challenge-page.component')
-  return module.CodingChallengePageComponent
+  const module = await import('./coding-challenge-page/coding-challenge-page.page')
+  return module.CodingChallengePage
 }
 
 const loadRecycleComponent = async () => {
-  const module = await import('./recycle/recycle.component')
-  return module.RecycleComponent
+  const module = await import('./recycle/recycle.page')
+  return module.RecyclePage
 }
 
 const loadAboutComponent = async () => {
-  const module = await import('./about/about.component')
-  return module.AboutComponent
+  const module = await import('./about/about.page')
+  return module.AboutPage
 }
 
 // vuln-code-snippet start adminSectionChallenge scoreBoardChallenge web3SandboxChallenge
 const routes: Routes = [
   { // vuln-code-snippet neutral-line adminSectionChallenge
     path: 'administration', // vuln-code-snippet vuln-line adminSectionChallenge
-    component: AdministrationComponent, // vuln-code-snippet neutral-line adminSectionChallenge
+    component: AdministrationPage, // vuln-code-snippet neutral-line adminSectionChallenge
     canActivate: [AdminGuard] // vuln-code-snippet neutral-line adminSectionChallenge
   }, // vuln-code-snippet neutral-line adminSectionChallenge
   {
     path: 'accounting',
-    component: AccountingComponent,
+    component: AccountingPage,
     canActivate: [AccountingGuard]
   },
   {
@@ -92,80 +92,80 @@ const routes: Routes = [
   },
   {
     path: 'address/select',
-    component: AddressSelectComponent,
+    component: AddressSelectPage,
     canActivate: [LoginGuard]
   },
   {
     path: 'address/saved',
-    component: SavedAddressComponent,
+    component: SavedAddressPage,
     canActivate: [LoginGuard]
   },
   {
     path: 'address/create',
-    component: AddressCreateComponent,
+    component: AddressCreatePage,
     canActivate: [LoginGuard]
   },
   {
     path: 'address/edit/:addressId',
-    component: AddressCreateComponent,
+    component: AddressCreatePage,
     canActivate: [LoginGuard]
   },
   {
     path: 'delivery-method',
-    component: DeliveryMethodComponent
+    component: DeliveryMethodPage
   },
   {
     path: 'deluxe-membership',
-    component: DeluxeUserComponent,
+    component: DeluxeUserPage,
     canActivate: [LoginGuard]
   },
   {
     path: 'saved-payment-methods',
-    component: SavedPaymentMethodsComponent
+    component: SavedPaymentMethodsPage
   },
   {
     path: 'basket',
-    component: BasketComponent
+    component: BasketPage
   },
   {
     path: 'order-completion/:id',
-    component: OrderCompletionComponent
+    component: OrderCompletionPage
   },
   {
     path: 'contact',
-    component: ContactComponent
+    component: ContactPage
   },
   {
     path: 'photo-wall',
-    component: PhotoWallComponent
+    component: PhotoWallPage
   },
   {
     path: 'complain',
-    component: ComplaintComponent
+    component: ComplaintPage
   },
   {
     path: 'order-summary',
-    component: OrderSummaryComponent
+    component: OrderSummaryPage
   },
   {
     path: 'order-history',
-    component: OrderHistoryComponent
+    component: OrderHistoryPage
   },
   {
     path: 'payment/:entity',
-    component: PaymentComponent
+    component: PaymentPage
   },
   {
     path: 'wallet',
-    component: WalletComponent
+    component: WalletPage
   },
   {
     path: 'login',
-    component: LoginComponent
+    component: LoginPage
   },
   {
     path: 'forgot-password',
-    component: ForgotPasswordComponent
+    component: ForgotPasswordPage
   },
   {
     path: 'recycle',
@@ -173,69 +173,69 @@ const routes: Routes = [
   },
   {
     path: 'register',
-    component: RegisterComponent
+    component: RegisterPage
   },
   {
     path: 'search',
-    component: SearchResultComponent
+    component: SearchResultPage
   },
   {
     path: 'hacking-instructor',
-    component: SearchResultComponent
+    component: SearchResultPage
   },
   { // vuln-code-snippet neutral-line scoreBoardChallenge
     path: 'score-board', // vuln-code-snippet vuln-line scoreBoardChallenge
-    component: ScoreBoardComponent // vuln-code-snippet neutral-line scoreBoardChallenge
+    component: ScoreBoardPage // vuln-code-snippet neutral-line scoreBoardChallenge
   }, // vuln-code-snippet neutral-line scoreBoardChallenge
   {
     path: 'track-result',
-    component: TrackResultComponent
+    component: TrackResultPage
   },
   {
     path: 'track-result/new',
-    component: TrackResultComponent,
+    component: TrackResultPage,
     data: {
       type: 'new'
     }
   },
   {
     path: '2fa/enter',
-    component: TwoFactorAuthEnterComponent
+    component: TwoFactorAuthEnterPage
   },
   {
     path: 'privacy-security',
-    component: PrivacySecurityComponent,
+    component: PrivacySecurityPage,
     children: [
       {
         path: 'privacy-policy',
-        component: PrivacyPolicyComponent
+        component: PrivacyPolicy
       },
       {
         path: 'change-password',
-        component: ChangePasswordComponent
+        component: ChangePassword
       },
       {
         path: 'two-factor-authentication',
-        component: TwoFactorAuthComponent
+        component: TwoFactorAuth
       },
       {
         path: 'passkeys',
-        component: ManagePasskeysComponent,
+        component: ManagePasskeys,
         canActivate: [LoginGuard]
       },
       {
         path: 'data-export',
-        component: DataExportComponent
+        component: DataExport
       },
       {
         path: 'last-login-ip',
-        component: LastLoginIpComponent
+        component: LastLoginIp
       }
     ]
   },
   {
     path: 'juicy-nft',
-    component: NFTUnlockComponent
+    component: NFTUnlockPage
   },
   {
     path: 'wallet-web3',
@@ -247,10 +247,10 @@ const routes: Routes = [
   }, // vuln-code-snippet neutral-line web3SandboxChallenge
   {
     path: 'chatbot',
-    component: ChatbotComponent,
+    component: ChatbotPage,
     children: [
-      { path: '', component: ChatWelcomePageComponent },
-      { path: 'conversation/:id', component: ChatConversationComponent }
+      { path: '', component: ChatWelcomePage },
+      { path: 'conversation/:id', component: ChatConversation }
     ]
   },
   {
@@ -261,11 +261,11 @@ const routes: Routes = [
   {
     matcher: oauthMatcher,
     data: { params: (window.location.href).substr(window.location.href.indexOf('#')) },
-    component: OAuthComponent
+    component: OAuthPage
   },
   { // vuln-code-snippet neutral-line tokenSaleChallenge
     matcher: tokenMatcher, // vuln-code-snippet vuln-line tokenSaleChallenge
-    component: TokenSaleComponent // vuln-code-snippet neutral-line tokenSaleChallenge
+    component: TokenSalePage // vuln-code-snippet neutral-line tokenSaleChallenge
   }, // vuln-code-snippet neutral-line tokenSaleChallenge
   {
     path: 'coding-challenge/:challengeKey',
@@ -273,11 +273,11 @@ const routes: Routes = [
   },
   {
     path: '403',
-    component: ErrorPageComponent
+    component: ErrorPage
   },
   {
     path: '**',
-    component: SearchResultComponent
+    component: SearchResultPage
   }
 ]
 // vuln-code-snippet end adminSectionChallenge scoreBoardChallenge web3SandboxChallenge

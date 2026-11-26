@@ -9,13 +9,13 @@ import { MatInputModule } from '@angular/material/input'
 import { MatButtonModule } from '@angular/material/button'
 import { MatSnackBarModule } from '@angular/material/snack-bar'
 
-import { Web3SandboxComponent } from './web3-sandbox.component'
+import { Web3SandboxPage } from './web3-sandbox.page'
 import { TranslateModule } from '@ngx-translate/core'
 
 const routes: Routes = [
   {
     path: '',
-    component: Web3SandboxComponent
+    component: Web3SandboxPage
   }
 ]
 
@@ -30,7 +30,7 @@ const routes: Routes = [
     MatCardModule,
     MatInputModule,
     MatSnackBarModule,
-    Web3SandboxComponent
+    Web3SandboxPage
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

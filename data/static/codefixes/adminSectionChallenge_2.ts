@@ -1,12 +1,12 @@
 const routes: Routes = [
   {
     path: atob('YWRtaW5pc3RyYXRpb24='),
-    component: AdministrationComponent,
+    component: AdministrationPage,
     canActivate: [AdminGuard]
   },
   {
     path: 'accounting',
-    component: AccountingComponent,
+    component: AccountingPage,
     canActivate: [AccountingGuard]
   },
   {
@@ -15,80 +15,80 @@ const routes: Routes = [
   },
   {
     path: 'address/select',
-    component: AddressSelectComponent,
+    component: AddressSelectPage,
     canActivate: [LoginGuard]
   },
   {
     path: 'address/saved',
-    component: SavedAddressComponent,
+    component: SavedAddressPage,
     canActivate: [LoginGuard]
   },
   {
     path: 'address/create',
-    component: AddressCreateComponent,
+    component: AddressCreatePage,
     canActivate: [LoginGuard]
   },
   {
     path: 'address/edit/:addressId',
-    component: AddressCreateComponent,
+    component: AddressCreatePage,
     canActivate: [LoginGuard]
   },
   {
     path: 'delivery-method',
-    component: DeliveryMethodComponent
+    component: DeliveryMethodPage
   },
   {
     path: 'deluxe-membership',
-    component: DeluxeUserComponent,
+    component: DeluxeUserPage,
     canActivate: [LoginGuard]
   },
   {
     path: 'saved-payment-methods',
-    component: SavedPaymentMethodsComponent
+    component: SavedPaymentMethodsPage
   },
   {
     path: 'basket',
-    component: BasketComponent
+    component: BasketPage
   },
   {
     path: 'order-completion/:id',
-    component: OrderCompletionComponent
+    component: OrderCompletionPage
   },
   {
     path: 'contact',
-    component: ContactComponent
+    component: ContactPage
   },
   {
     path: 'photo-wall',
-    component: PhotoWallComponent
+    component: PhotoWallPage
   },
   {
     path: 'complain',
-    component: ComplaintComponent
+    component: ComplaintPage
   },
   {
     path: 'order-summary',
-    component: OrderSummaryComponent
+    component: OrderSummaryPage
   },
   {
     path: 'order-history',
-    component: OrderHistoryComponent
+    component: OrderHistoryPage
   },
   {
     path: 'payment/:entity',
-    component: PaymentComponent
+    component: PaymentPage
   },
   {
     path: 'wallet',
-    component: WalletComponent
+    component: WalletPage
   },
   {
     path: 'login',
-    component: LoginComponent
+    component: LoginPage
   },
   {
     path: 'forgot-password',
-    component: ForgotPasswordComponent
+    component: ForgotPasswordPage
   },
   {
     path: 'recycle',
@@ -96,69 +96,69 @@ const routes: Routes = [
   },
   {
     path: 'register',
-    component: RegisterComponent
+    component: RegisterPage
   },
   {
     path: 'search',
-    component: SearchResultComponent
+    component: SearchResultPage
   },
   {
     path: 'hacking-instructor',
-    component: SearchResultComponent
+    component: SearchResultPage
   },
   {
     path: 'score-board',
-    component: ScoreBoardComponent
+    component: ScoreBoardPage
   },
   {
     path: 'track-result',
-    component: TrackResultComponent
+    component: TrackResultPage
   },
   {
     path: 'track-result/new',
-    component: TrackResultComponent,
+    component: TrackResultPage,
     data: {
       type: 'new'
     }
   },
   {
     path: '2fa/enter',
-    component: TwoFactorAuthEnterComponent
+    component: TwoFactorAuthEnterPage
   },
   {
     path: 'privacy-security',
-    component: PrivacySecurityComponent,
+    component: PrivacySecurityPage,
     children: [
       {
         path: 'privacy-policy',
-        component: PrivacyPolicyComponent
+        component: PrivacyPolicy
       },
       {
         path: 'change-password',
-        component: ChangePasswordComponent
+        component: ChangePassword
       },
       {
         path: 'two-factor-authentication',
-        component: TwoFactorAuthComponent
+        component: TwoFactorAuth
       },
       {
         path: 'passkeys',
-        component: ManagePasskeysComponent,
+        component: ManagePasskeys,
         canActivate: [LoginGuard]
       },
       {
         path: 'data-export',
-        component: DataExportComponent
+        component: DataExport
       },
       {
         path: 'last-login-ip',
-        component: LastLoginIpComponent
+        component: LastLoginIp
       }
     ]
   },
   {
     path: 'juicy-nft',
-    component: NFTUnlockComponent
+    component: NFTUnlockPage
   },
   {
     path: 'wallet-web3',
@@ -170,10 +170,10 @@ const routes: Routes = [
   },
   {
     path: 'chatbot',
-    component: ChatbotComponent,
+    component: ChatbotPage,
     children: [
-      { path: '', component: ChatWelcomePageComponent },
-      { path: 'conversation/:id', component: ChatConversationComponent }
+      { path: '', component: ChatWelcomePage },
+      { path: 'conversation/:id', component: ChatConversation }
     ]
   },
   {
@@ -183,11 +183,11 @@ const routes: Routes = [
    {
     matcher: oauthMatcher,
     data: { params: (window.location.href).substr(window.location.href.indexOf('#')) },
-    component: OAuthComponent
+    component: OAuthPage
   },
   {
     matcher: tokenMatcher,
-    component: TokenSaleComponent
+    component: TokenSalePage
   },
   {
     path: 'coding-challenge/:challengeKey',
@@ -195,10 +195,10 @@ const routes: Routes = [
   },
   {
     path: '403',
-    component: ErrorPageComponent
+    component: ErrorPage
   },
   {
     path: '**',
-    component: SearchResultComponent
+    component: SearchResultPage
   }
 ]
